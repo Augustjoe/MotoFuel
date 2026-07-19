@@ -1,0 +1,29 @@
+# JavaScript dependencies and web build output
+node_modules/
+dist/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local verification artifacts and packages
+artifacts/
+*.apk
+*.aab
+
+# Android local and generated build output
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1eb" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231f2926'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='900' font-style='italic' fill='white'%3EM%3C/text%3E%3C/svg%3E" />
+  <title>骑迹油耗 · 低保真原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="prototype-note" aria-label="原型说明">
+    <span class="prototype-label">可点击原型 · v0.1</span>
+    <h1>骑迹油耗</h1>
+    <p>这是功能与流程原型，不保存真实数据。可通过底部导航、加油按钮和记录卡片体验主要路径。</p>
+    <div class="note-actions">
+      <button class="text-button" id="show-onboarding">查看首次引导</button>
+      <a href="../docs/PRD.md">查看需求文档</a>
+    </div>
+  </aside>
+
+  <main class="device" aria-label="骑迹油耗手机原型">
+    <div class="device-status" aria-hidden="true">
+      <span>9:41</span>
+      <span>● ● ▰</span>
+    </div>
+
+    <div class="app-viewport">
+      <section class="screen active" data-screen="home" aria-label="首页">
+        <header class="topbar home-topbar">
+          <button class="vehicle-switch" type="button" aria-label="切换车辆">
+            <span class="bike-mark">M</span>
+            <span><small>当前车辆</small><strong>我的 MT-03</strong></span>
+            <span class="chevron">⌄</span>
+          </button>
+          <button class="icon-button" type="button" id="home-help" aria-label="查看原型提示">?</button>
+        </header>
+
+        <div class="scroll-content home-content">
+          <article class="hero-card">
+            <div class="card-heading">
+              <span>最近一次油耗</span>
+              <span class="status-pill">状态正常</span>
+            </div>
+            <div class="primary-value"><strong>2.83</strong><span>L/100km</span></div>
+            <div class="hero-comparison">比长期平均低 0.09 · 表现不错</div>
+            <div class="hero-divider"></div>
+            <div class="hero-meta">
+              <span><small>长期平均</small><strong>2.92 L/100km</strong></span>
+              <span><small>有效区间</small><strong>12 次</strong></span>
+            </div>
+          </article>
+
+          <div class="quick-grid">
+            <article class="metric-card">
+              <span class="metric-icon cost">¥</span>
+              <small>本月费用</small>
+              <strong>¥ 168.40</strong>
+              <span>3 次加油</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon road">↗</span>
+              <small>每公里成本</small>
+              <strong>¥ 0.23</strong>
+              <span>近 6 个月</span>
+            </article>
+          </div>
+
+          <button class="primary-action add-trigger" type="button">
+            <span class="action-plus">＋</span>
+            <span><strong>记录加油</strong><small>里程、油量和金额</small></span>
+            <span class="action-arrow">→</span>
+          </button>
+
+          <div class="section-title">
+            <h2>最近记录</h2>
+            <button type="button" data-go="records">查看全部</button>
+          </div>
+
+          <div class="record-list compact-list">
+            <button class="record-card" type="button" data-record="2026-07-18">
+              <span class="date-block"><strong>18</strong><small>7月</small></span>
+              <span class="record-main"><strong>12,580.3 km</strong><small>5.26 L · ¥42.08 · 已加满</small></span>
+              <span class="record-result"><strong>2.83</strong><small>L/100km</small></span>
+            </button>
+            <button class="record-card" type="button" data-record="2026-07-06">
+              <span class="date-block"><strong>06</strong><small>7月</small></span>
+              <span class="record-main"><strong>12,394.2 km</strong><small>3.10 L · ¥24.80 · 未加满</small></span>
+              <span class="record-result pending"><strong>待合并</strong><small>未加满</small></span>
+            </button>
+            <button class="record-card" type="button" data-record="2026-06-27">
+              <span class="date-block"><strong>27</strong><small>6月</small></span>
+              <span class="record-main"><strong>12,210.6 km</strong><small>5.48 L · ¥43.73 · 已加满</small></span>
+              <span class="record-result"><strong>3.01</strong><small>L/100km</small></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="add" aria-label="添加加油记录">
+        <header class="topbar centered-topbar">
+          <button class="icon-button back-button" type="button" data-go="home" aria-label="返回">←</button>
+          <h1>添加加油记录</h1>
+          <span class="topbar-spacer"></span>
+        </header>
+
+        <div class="scroll-content form-content">
+          <div class="context-row">
+            <span class="bike-mark small">M</span>
+            <span><small>记录到</small><strong>我的 MT-03</strong></span>
+            <button type="button">更换</button>
+          </div>
+
+          <form id="fuel-form">
+            <label class="field full-field">
+              <span>日期与时间</span>
+              <input type="datetime-local" value="2026-07-19T18:30" />
+            </label>
+
+            <label class="field emphasized-field">
+              <span>当前总里程 <b>必填</b></span>
+              <span class="input-with-unit"><input id="odometer" inputmode="decimal" value="12766.4" /><em>km</em></span>
+              <small>上次记录：12,580.3 km</small>
+            </label>
+
+            <div class="two-column-fields">
+              <label class="field">
+                <span>加油量 <b>必填</b></span>
+                <span class="input-with-unit"><input id="liters" inputmode="decimal" value="5.20" /><em>L</em></span>
+              </label>
+              <label class="field">
+                <span>总金额 <b>必填</b></span>
+                <span class="input-with-unit prefix"><em>¥</em><input id="amount" inputmode="decimal" value="41.60" /></span>
+              </label>
+            </div>
+
+            <div class="calculated-row">
+              <span>自动计算单价</span>
+              <strong id="calculated-price">¥ 8.00 / L</strong>
+            </div>
+
+            <div class="toggle-card">
+              <span>
+                <strong>这次是否加满？</strong>
+                <small id="full-tank-copy">加满后可生成新的油耗结果</small>
+              </span>
+              <label class="switch">
+                <input id="full-tank" type="checkbox" checked />
+                <span aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <button class="disclosure" id="more-toggle" type="button" aria-expanded="false">
+              <span>更多信息 <small>燃油标号、加油站、备注</small></span>
+              <span id="more-chevron">⌄</span>
+            </button>
+
+            <div class="more-fields" id="more-fields" hidden>
+              <label class="field">
+                <span>燃油标号</span>
+                <select><option>95 号</option><option>92 号</option><option>98 号</option><option>其他</option></select>
+              </label>
+              <label class="field">
+                <span>加油站</span>
+                <input value="中国石化 · 海滨路站" />
+              </label>
+              <label class="field">
+                <span>备注</span>
+                <textarea placeholder="例如：双人骑行、长途、高速路段"></textarea>
+              </label>
+            </div>
+
+            <div class="calculation-preview" id="calculation-preview">
+              <span class="preview-icon">✓</span>
+              <span><strong>预计生成有效油耗</strong><small>区间 186.1 km，包含本次加油</small></span>
+            </div>
+
+            <button class="save-button" type="submit">保存记录</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records" aria-label="加油记录">
+        <header class="topbar page-topbar">
+          <div><small>我的 MT-03</small><h1>加油记录</h1></div>
+          <button class="icon-button add-trigger" type="button" aria-label="添加记录">＋</button>
+        </header>
+        <div class="scroll-content page-content">
+          <div class="filter-row" role="group" aria-label="记录筛选">
+            <button class="filter-chip active" type="button">全部</button>
+            <button class="filter-chip" type="button">今年</button>
+            <button class="filter-chip" type="button">仅加满</button>
+            <button class="filter-chip" type="button">筛选 ⌄</button>
+          </div>
+
+          <div class="month-summary">
+            <span><strong>2026 年 7 月</strong><small>3 次加油</small></span>
+            <span><strong>¥108.48</strong><small>13.56 L</small></span>
+          </div>
+
+          <div class="timeline-list">
+            <button class="timeline-record" type="button" data-record="2026-07-18">
+              <span class="timeline-dot full"></span>
+              <span class="timeline-date">7月18日<small>18:42</small></span>
+              <span class="timeline-main"><strong>12,580.3 km</strong><small>5.26 L · ¥42.08</small><em>已加满</em></span>
+              <span class="timeline-result"><strong>2.83</strong><small>L/100km</small></span>
+            </button>
+            <button class="timeline-record" type="button" data-record="2026-07-06">
+              <span class="timeline-dot partial"></span>
+              <span class="timeline-date">7月06日<small>09:16</small></span>
+              <span class="timeline-main"><strong>12,394.2 km</strong><small>3.10 L · ¥24.80</small><em class="partial-tag">未加满</em></span>
+              <span class="timeline-result pending"><strong>待合并</strong><small>不单独计算</small></span>
+            </button>
+            <button class="timeline-record" type="button" data-record="2026-07-01">
+              <span class="timeline-dot full"></span>
+              <span class="timeline-date">7月01日<small>19:05</small></span>
+              <span class="timeline-main"><strong>12,210.6 km</strong><small>5.20 L · ¥41.60</small><em>已加满</em></span>
+              <span class="timeline-result"><strong>3.01</strong><small>L/100km</small></span>
+            </button>
+          </div>
+
+          <div class="month-summary older">
+            <span><strong>2026 年 6 月</strong><small>2 次加油</small></span>
+            <span><strong>¥86.22</strong><small>10.75 L</small></span>
+          </div>
+
+          <div class="timeline-list short">
+            <button class="timeline-record" type="button" data-record="2026-06-27">
+              <span class="timeline-dot full"></span>
+              <span class="timeline-date">6月27日<small>17:31</small></span>
+              <span class="timeline-main"><strong>12,037.8 km</strong><small>5.48 L · ¥43.73</small><em>已加满</em></span>
+              <span class="timeline-result"><strong>2.91</strong><small>L/100km</small></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="stats" aria-label="统计分析">
+        <header class="topbar page-topbar">
+          <div><small>我的 MT-03</small><h1>统计分析</h1></div>
+          <button class="icon-button" type="button" aria-label="切换显示单位">L</button>
+        </header>
+        <div class="scroll-content page-content stats-content">
+          <div class="range-tabs" role="group" aria-label="统计时间范围">
+            <button type="button">3个月</button><button class="active" type="button">6个月</button><button type="button">今年</button><button type="button">全部</button>
+          </div>
+
+          <article class="chart-card">
+            <div class="chart-heading">
+              <span><small>平均油耗</small><strong>2.92 <em>L/100km</em></strong></span>
+              <span class="trend-down">↓ 4.3%</span>
+            </div>
+            <svg class="line-chart" viewBox="0 0 320 180" role="img" aria-label="近六个月油耗趋势示意图">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d96e40" stop-opacity=".25" />
+                  <stop offset="1" stop-color="#d96e40" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="grid-lines"><line x1="30" y1="25" x2="310" y2="25"/><line x1="30" y1="75" x2="310" y2="75"/><line x1="30" y1="125" x2="310" y2="125"/></g>
+              <path class="chart-area" d="M30 112 C55 96 67 70 92 78 S133 118 155 96 S193 48 218 66 S260 102 282 72 S302 50 310 57 L310 150 L30 150 Z" />
+              <path class="chart-line" d="M30 112 C55 96 67 70 92 78 S133 118 155 96 S193 48 218 66 S260 102 282 72 S302 50 310 57" />
+              <g class="chart-points"><circle cx="30" cy="112" r="4"/><circle cx="92" cy="78" r="4"/><circle cx="155" cy="96" r="4"/><circle cx="218" cy="66" r="4"/><circle cx="282" cy="72" r="4"/><circle cx="310" cy="57" r="5"/></g>
+              <g class="axis-labels"><text x="25" y="170">2月</text><text x="88" y="170">3月</text><text x="150" y="170">4月</text><text x="212" y="170">5月</text><text x="274" y="170">6月</text><text x="304" y="170">7月</text></g>
+            </svg>
+            <div class="chart-foot"><span>最佳 2.61</span><span>最高 3.28</span><span>12 个有效区间</span></div>
+          </article>
+
+          <h2 class="subheading">近 6 个月汇总</h2>
+          <div class="summary-grid">
+            <article><small>累计加油</small><strong>68.42 L</strong><span>14 次</span></article>
+            <article><small>累计费用</small><strong>¥ 547.36</strong><span>平均 ¥8.00/L</span></article>
+            <article><small>有效里程</small><strong>2,343 km</strong><span>12 个区间</span></article>
+            <article><small>每公里成本</small><strong>¥ 0.23</strong><span>燃油费用</span></article>
+          </div>
+
+          <article class="bar-card">
+            <div class="bar-heading"><span><small>月度加油费用</small><strong>¥ 168.40</strong></span><span>7月</span></div>
+            <div class="bars" aria-label="月度加油费用柱状图示意">
+              <span style="height:42%"><i>2月</i></span><span style="height:55%"><i>3月</i></span><span style="height:36%"><i>4月</i></span><span style="height:64%"><i>5月</i></span><span style="height:51%"><i>6月</i></span><span class="current" style="height:86%"><i>7月</i></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="settings" aria-label="设置">
+        <header class="topbar page-topbar simple"><h1>设置</h1></header>
+        <div class="scroll-content page-content settings-content">
+          <button class="vehicle-card" type="button">
+            <span class="bike-mark large">M</span>
+            <span><small>当前车辆</small><strong>我的 MT-03</strong><em>油箱 14.0 L · 95 号</em></span>
+            <span class="chevron">›</span>
+          </button>
+
+          <h2 class="settings-label">车辆与显示</h2>
+          <div class="settings-group">
+            <button type="button"><span class="setting-symbol">♢</span><span><strong>车辆管理</strong><small>1 辆使用中</small></span><em>›</em></button>
+            <button type="button"><span class="setting-symbol">100</span><span><strong>油耗单位</strong><small>L/100km</small></span><em>›</em></button>
+            <button type="button"><span class="setting-symbol">◐</span><span><strong>外观</strong><small>跟随系统</small></span><em>›</em></button>
+          </div>
+
+          <h2 class="settings-label">本地数据</h2>
+          <div class="settings-group">
+            <button type="button" data-toast="完整备份演示：将调用系统分享面板"><span class="setting-symbol accent">↓</span><span><strong>导出完整备份</strong><small>最近备份：尚未备份</small></span><em>›</em></button>
+            <button type="button" data-toast="恢复演示：将打开系统文件选择器"><span class="setting-symbol">↑</span><span><strong>从备份恢复</strong><small>支持 MotoFuel JSON 文件</small></span><em>›</em></button>
+            <button type="button" data-toast="CSV 导出演示"><span class="setting-symbol">▦</span><span><strong>导出 CSV</strong><small>用于 Excel 等表格软件</small></span><em>›</em></button>
+          </div>
+          <p class="privacy-note">所有车辆和加油数据只保存在这台手机中。建议定期导出备份，避免卸载或手机损坏造成数据丢失。</p>
+
+          <h2 class="settings-label">其他</h2>
+          <div class="settings-group">
+            <button type="button" id="settings-onboarding"><span class="setting-symbol">?</span><span><strong>重新查看首次引导</strong><small>原型演示入口</small></span><em>›</em></button>
+            <button type="button"><span class="setting-symbol">i</span><span><strong>关于骑迹油耗</strong><small>原型版本 0.1</small></span><em>›</em></button>
+          </div>
+          <button class="danger-action" type="button" data-toast="危险操作原型：正式版将要求二次确认">清空全部数据</button>
+        </div>
+      </section>
+
+      <section class="screen onboarding-screen" data-screen="onboarding" aria-label="首次启动引导">
+        <div class="onboarding-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="road-line one"></span><span class="road-line two"></span>
+          <span class="motorcycle">M</span>
+        </div>
+        <div class="onboarding-content">
+          <span class="eyebrow">欢迎使用</span>
+          <h1>先认识一下<br />你的摩托车</h1>
+          <p>这些信息用于校验加油量和计算油耗，之后都可以修改。</p>
+          <form id="vehicle-form">
+            <label class="field"><span>车辆名称</span><input value="我的 MT-03" /></label>
+            <div class="two-column-fields">
+              <label class="field"><span>油箱容量</span><span class="input-with-unit"><input inputmode="decimal" value="14.0" /><em>L</em></span></label>
+              <label class="field"><span>当前总里程</span><span class="input-with-unit"><input inputmode="decimal" value="12580.3" /><em>km</em></span></label>
+            </div>
+            <label class="field"><span>常用燃油标号</span><select><option>95 号</option><option>92 号</option><option>98 号</option><option>其他</option></select></label>
+            <button class="save-button" type="submit">开始使用</button>
+            <button class="skip-onboarding" type="button" data-go="home">返回原型首页</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" type="button" data-go="home"><span>⌂</span><small>首页</small></button>
+      <button class="nav-item" type="button" data-go="records"><span>▤</span><small>记录</small></button>
+      <button class="nav-add add-trigger" type="button" aria-label="添加加油记录">＋</button>
+      <button class="nav-item" type="button" data-go="stats"><span>⌁</span><small>统计</small></button>
+      <button class="nav-item" type="button" data-go="settings"><span>⚙</span><small>设置</small></button>
+    </nav>
+
+    <div class="modal-backdrop" id="record-modal" hidden>
+      <article class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="record-title">
+        <div class="sheet-handle"></div>
+        <div class="sheet-heading">
+          <span><small>2026年7月18日 · 18:42</small><h2 id="record-title">加油记录详情</h2></span>
+          <button class="icon-button" id="close-modal" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="detail-hero"><span><small>本区间油耗</small><strong>2.83 <em>L/100km</em></strong></span><span class="status-pill">状态正常</span></div>
+        <dl class="detail-grid"><div><dt>总里程</dt><dd>12,580.3 km</dd></div><div><dt>加油量</dt><dd>5.26 L</dd></div><div><dt>总金额</dt><dd>¥42.08</dd></div><div><dt>单价</dt><dd>¥8.00/L</dd></div></dl>
+        <div class="calculation-box"><strong>计算依据</strong><p>(3.10 + 5.26) L ÷ 295.4 km × 100</p><small>包含 1 次未加满记录</small></div>
+        <div class="sheet-actions"><button type="button" data-toast="编辑记录原型">编辑记录</button><button class="danger-text" type="button" data-toast="删除操作原型：正式版将二次确认">删除</button></div>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
