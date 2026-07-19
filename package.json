@@ -1,6 +1,6 @@
 {
   "name": "motofuel",
-  "version": "0.1.0",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,14 +8,16 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
-    "cap:sync": "npm run build && cap sync android",
-    "android": "npm run cap:sync && cap open android"
+    "cap:sync": "npm run build && cap sync",
+    "android": "npm run build && cap sync android && cap open android",
+    "ios": "npm run build && cap sync ios && cap open ios"
   },
   "dependencies": {
     "@capacitor-community/sqlite": "^8.1.0",
     "@capacitor/android": "^8.4.2",
     "@capacitor/core": "^8.4.2",
     "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/ios": "^8.4.2",
     "@capacitor/share": "^8.0.1",
     "@ionic/vue": "^8.8.14",
     "@ionic/vue-router": "^8.8.14",
