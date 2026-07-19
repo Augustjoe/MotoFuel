@@ -120,7 +120,7 @@ export class MotoDatabase {
     return (result.values ?? []).map(rowToVehicle);
   }
 
-  async saveVehicle(vehicle: Vehicle): Promise<void> {
+  async saveVehicle(vehicle: Vehicle, transaction = true): Promise<void> {
     await this.initialize();
     if (!this.native) {
       const data = this.readWebDatabase();
@@ -131,15 +131,28 @@ export class MotoDatabase {
       return;
     }
     await this.requireDb().run(
-      `INSERT OR REPLACE INTO vehicles
+      `INSERT INTO vehicles
         (id, name, brand, model, tank_capacity_ml, baseline_odometer_m,
          default_fuel_grade, currency, consumption_unit, is_archived, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         name = excluded.name,
+         brand = excluded.brand,
+         model = excluded.model,
+         tank_capacity_ml = excluded.tank_capacity_ml,
+         baseline_odometer_m = excluded.baseline_odometer_m,
+         default_fuel_grade = excluded.default_fuel_grade,
+         currency = excluded.currency,
+         consumption_unit = excluded.consumption_unit,
+         is_archived = excluded.is_archived,
+         created_at = excluded.created_at,
+         updated_at = excluded.updated_at`,
       [
         vehicle.id, vehicle.name, vehicle.brand, vehicle.model, vehicle.tankCapacityMl,
         vehicle.baselineOdometerM, vehicle.defaultFuelGrade, vehicle.currency,
         vehicle.consumptionUnit, vehicle.isArchived ? 1 : 0, vehicle.createdAt, vehicle.updatedAt,
       ],
+      transaction,
     );
   }
 
@@ -152,7 +165,7 @@ export class MotoDatabase {
     return (result.values ?? []).map(rowToFuelEntry);
   }
 
-  async saveFuelEntry(entry: FuelEntry): Promise<void> {
+  async saveFuelEntry(entry: FuelEntry, transaction = true): Promise<void> {
     await this.initialize();
     if (!this.native) {
       const data = this.readWebDatabase();
@@ -172,6 +185,7 @@ export class MotoDatabase {
         entry.totalAmountMinor, entry.isFullTank ? 1 : 0, entry.fuelGrade, entry.station,
         entry.note, entry.odometerEvent, entry.createdAt, entry.updatedAt,
       ],
+      transaction,
     );
   }
 
@@ -196,9 +210,9 @@ export class MotoDatabase {
     const db = this.requireDb();
     await db.beginTransaction();
     try {
-      await db.execute('DELETE FROM fuel_entries; DELETE FROM vehicles;');
-      for (const vehicle of backup.vehicles) await this.saveVehicle(vehicle);
-      for (const entry of backup.fuelEntries) await this.saveFuelEntry(entry);
+      await db.execute('DELETE FROM fuel_entries; DELETE FROM vehicles;', false);
+      for (const vehicle of backup.vehicles) await this.saveVehicle(vehicle, false);
+      for (const entry of backup.fuelEntries) await this.saveFuelEntry(entry, false);
       await db.commitTransaction();
     } catch (error) {
       await db.rollbackTransaction();
@@ -227,4 +241,3 @@ export class MotoDatabase {
 }
 
 export const motoDatabase = new MotoDatabase();
-

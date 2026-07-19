@@ -12,8 +12,9 @@
         <h2 class="settings-label">车辆与显示</h2>
         <div class="settings-group">
           <button @click="router.push('/onboarding')"><span class="symbol">＋</span><span><strong>新增车辆</strong><small>当前共 {{ store.vehicles.length }} 辆</small></span><em>›</em></button>
+          <button v-if="store.vehicles.length > 1" @click="selectNextVehicle"><span class="symbol">M</span><span><strong>切换车辆</strong><small>当前：{{ vehicle?.name }}</small></span><em>›</em></button>
           <button @click="toggleUnit"><span class="symbol">100</span><span><strong>油耗单位</strong><small>{{ vehicle ? consumptionUnitLabel(vehicle.consumptionUnit) : '--' }}</small></span><em>›</em></button>
-          <button><span class="symbol">◐</span><span><strong>外观</strong><small>跟随系统</small></span><em>›</em></button>
+          <button class="static-setting" disabled><span class="symbol">◐</span><span><strong>外观</strong><small>当前版本固定跟随系统</small></span><em></em></button>
         </div>
 
         <h2 class="settings-label">本地数据</h2>
@@ -27,7 +28,7 @@
 
         <h2 class="settings-label">关于</h2>
         <div class="settings-group">
-          <button><span class="symbol">i</span><span><strong>骑迹油耗</strong><small>版本 0.1.0 · 本地离线版</small></span><em></em></button>
+          <button class="static-setting" disabled><span class="symbol">i</span><span><strong>骑迹油耗</strong><small>MVP · 本地离线版</small></span><em></em></button>
         </div>
       </main>
       <ion-toast :is-open="toastOpen" :message="toastMessage" :duration="2600" position="bottom" @did-dismiss="toastOpen = false" />
@@ -57,6 +58,13 @@ const vehicle = computed(() => store.currentVehicle);
 const lastBackupLabel = computed(() => lastBackupAt.value ? `最近：${new Date(lastBackupAt.value).toLocaleDateString('zh-CN')}` : '尚未备份');
 
 function notify(message: string): void { toastMessage.value = message; toastOpen.value = true; }
+function selectNextVehicle(): void {
+  if (store.vehicles.length < 2 || !vehicle.value) return;
+  const currentIndex = store.vehicles.findIndex((item) => item.id === vehicle.value?.id);
+  const nextVehicle = store.vehicles[(currentIndex + 1) % store.vehicles.length];
+  store.selectVehicle(nextVehicle.id);
+  notify(`已切换到 ${nextVehicle.name}`);
+}
 function filename(kind: 'backup' | 'records', extension: 'json' | 'csv'): string {
   const stamp = new Date().toISOString().slice(0, 16).replaceAll(':', '').replace('T', '-');
   return `MotoFuel-${kind}-${stamp}.${extension}`;
@@ -116,6 +124,5 @@ async function toggleUnit(): Promise<void> {
 <style scoped>
 .settings-shell { padding-top: calc(7px + env(safe-area-inset-top)); }
 .vehicle-card { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 12px; padding: 16px; border-radius: 21px; color: white; background: #1f2926; }.vehicle-mark { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 16px; color: #1f2926; background: white; font-size: 20px; font-style: italic; font-weight: 950; }.vehicle-card small, .vehicle-card strong, .vehicle-card em { display: block; }.vehicle-card small { color: #aeb8b3; font-size: 8px; }.vehicle-card strong { margin-top: 3px; font-size: 14px; }.vehicle-card em { margin-top: 4px; color: #cbd2ce; font-size: 8px; font-style: normal; }
-.settings-label { margin: 21px 2px 8px; color: var(--mf-muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }.settings-group { overflow: hidden; border: 1px solid var(--mf-line); border-radius: 18px; background: var(--mf-card); }.settings-group button { width: 100%; min-height: 61px; display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--mf-line); color: var(--mf-ink); background: transparent; text-align: left; }.settings-group button:last-child { border-bottom: 0; }.symbol { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: var(--mf-bg); font-size: 9px; font-weight: 850; }.symbol.accent { color: var(--mf-accent-dark); background: var(--mf-accent-soft); }.settings-group strong, .settings-group small { display: block; }.settings-group strong { font-size: 11px; }.settings-group small { margin-top: 3px; color: var(--mf-muted); font-size: 8px; }.settings-group em { color: var(--mf-muted); font-size: 17px; font-style: normal; }.privacy-note { margin: 9px 5px 0; color: var(--mf-muted); font-size: 9px; line-height: 1.6; }.hidden-file { display: none; }
+.settings-label { margin: 21px 2px 8px; color: var(--mf-muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }.settings-group { overflow: hidden; border: 1px solid var(--mf-line); border-radius: 18px; background: var(--mf-card); }.settings-group button { width: 100%; min-height: 61px; display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--mf-line); color: var(--mf-ink); background: transparent; text-align: left; }.settings-group button:last-child { border-bottom: 0; }.settings-group .static-setting { opacity: 1; cursor: default; }.symbol { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: var(--mf-bg); font-size: 9px; font-weight: 850; }.symbol.accent { color: var(--mf-accent-dark); background: var(--mf-accent-soft); }.settings-group strong, .settings-group small { display: block; }.settings-group strong { font-size: 11px; }.settings-group small { margin-top: 3px; color: var(--mf-muted); font-size: 8px; }.settings-group em { color: var(--mf-muted); font-size: 17px; font-style: normal; }.privacy-note { margin: 9px 5px 0; color: var(--mf-muted); font-size: 9px; line-height: 1.6; }.hidden-file { display: none; }
 </style>
-
